@@ -29,7 +29,7 @@
     </a>
 
     <div class="mb-8">
-        <p class="mb-2 text-sm font-semibold text-accent">{{ $week->relativeName() ?? 'Essensplan' }}</p>
+        <p class="mb-1 text-sm font-bold text-ink-soft">{{ $week->relativeName() ?? 'Essensplan' }}</p>
         <h1 class="font-display text-[2.25rem] leading-[1.1] font-bold">Essensplan festlegen</h1>
         <p class="mt-2 text-ink-soft">{{ $week->label() }} · pro Tag ein Gericht, jedes Gericht höchstens zweimal pro Woche.</p>
     </div>
@@ -51,7 +51,7 @@
                 <div class="rounded-[var(--radius-card)] border border-line bg-surface p-4 sm:p-5" x-data="{ choice: @js($choice) }">
                     <div class="flex flex-wrap items-center gap-x-4 gap-y-3">
                         <label for="day-{{ $day }}" class="w-28 shrink-0">
-                            <span class="block font-display text-lg font-semibold">{{ App\Support\Week::dayName($day) }}</span>
+                            <span class="block font-display text-lg font-bold">{{ App\Support\Week::dayName($day) }}</span>
                             <span class="block text-xs text-ink-soft">{{ $date->format('d.m.') }}</span>
                         </label>
 
@@ -109,7 +109,7 @@
         </form>
 
         <aside class="lg:sticky lg:top-24 lg:self-start">
-            <h2 class="mb-1 font-display text-2xl font-semibold">Wünsche</h2>
+            <h2 class="mb-1 font-display text-2xl font-bold">Wünsche</h2>
             <p class="mb-4 text-sm text-ink-soft">Offene Wünsche der Familie – auch ältere, die noch nicht dran waren.</p>
             @include('wishes.partials.groups', ['groups' => $wishGroups, 'empty' => 'Gerade gibt es keine offenen Wünsche.', 'compact' => true])
         </aside>

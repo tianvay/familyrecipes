@@ -13,7 +13,7 @@
 @endphp
 
 <li class="flex gap-4 p-5 sm:px-6">
-    <span class="grid size-10 shrink-0 place-items-center rounded-full bg-paper-deep font-display text-sm font-semibold"
+    <span class="grid size-10 shrink-0 place-items-center rounded-full bg-paper-deep font-display text-sm font-bold"
           title="{{ $revision->authorName() }}">
         {{ $revision->user_name ? App\Models\User::initialsFor($revision->user_name) : '⚙' }}
     </span>

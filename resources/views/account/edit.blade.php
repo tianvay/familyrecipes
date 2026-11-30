@@ -12,7 +12,7 @@
             @method('PUT')
 
             <div>
-                <h2 class="font-display text-xl font-semibold">Design</h2>
+                <h2 class="font-display text-xl font-bold">Design</h2>
                 <p class="mt-1 text-sm text-ink-soft">Gilt nur für dich – die anderen behalten ihr eigenes Design.</p>
             </div>
 
@@ -51,7 +51,7 @@
             @csrf
             @method('PUT')
 
-            <h2 class="font-display text-xl font-semibold">Passwort ändern</h2>
+            <h2 class="font-display text-xl font-bold">Passwort ändern</h2>
 
             <div>
                 <label for="current_password" class="field-label">Aktuelles Passwort</label>

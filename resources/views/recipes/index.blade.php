@@ -1,9 +1,8 @@
 <x-layouts.app :title="request()->boolean('favoriten') ? 'Meine Favoriten' : 'Alle Rezepte'">
     <section class="mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-10">
         <div class="max-w-2xl">
-            <p class="mb-2 text-sm font-semibold text-accent">Hallo {{ auth()->user()->name }}</p>
             <h1 class="font-display text-[2.25rem] leading-[1.1] font-bold sm:text-5xl">
-                {{ request()->boolean('favoriten') ? 'Meine Lieblingsrezepte' : 'Alle Lieblingsrezepte an einem Ort.' }}
+                {{ request()->boolean('favoriten') ? 'Meine Lieblingsrezepte' : 'Alle Rezepte' }}
             </h1>
         </div>
         @can('create', App\Models\Recipe::class)
@@ -24,7 +23,7 @@
             <span class="pointer-events-none absolute inset-y-0 left-4 grid place-items-center text-ink-soft" aria-hidden="true">⌕</span>
             <input id="q" type="search" name="q" value="{{ request('q') }}"
                    placeholder="Rezept oder Zutat suchen …"
-                   class="field rounded-full! py-3! pr-28 pl-10">
+                   class="field py-3! pr-28 pl-10">
             <button type="submit" class="btn btn-primary absolute inset-y-1.5 right-1.5 py-0!">Suchen</button>
         </div>
     </form>
@@ -46,7 +45,7 @@
     @if ($recipes->isEmpty())
         <div class="card-section flex flex-col items-center gap-4 py-16 text-center">
             <span class="text-5xl" aria-hidden="true">🥄</span>
-            <h2 class="font-display text-2xl font-semibold">Keine Rezepte gefunden</h2>
+            <h2 class="font-display text-2xl font-bold">Keine Rezepte gefunden</h2>
             <p class="max-w-sm text-ink-soft">
                 @if (request()->hasAny(['q', 'tag', 'favoriten']))
                     Probier einen anderen Suchbegriff oder setze die Filter zurück.
@@ -64,7 +63,7 @@
             </div>
         </div>
     @else
-        <div class="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-8 lg:grid-cols-3">
             @foreach ($recipes as $recipe)
                 <x-recipe-card :recipe="$recipe" :favorite="$recipe->is_favorite" />
             @endforeach

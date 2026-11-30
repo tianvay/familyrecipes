@@ -33,7 +33,7 @@
     <div class="flex flex-col gap-8">
         {{-- Grunddaten --}}
         <section class="card-section space-y-5">
-            <h2 class="font-display text-xl font-semibold">Grunddaten</h2>
+            <h2 class="font-display text-xl font-bold">Grunddaten</h2>
 
             <div>
                 <label for="title" class="field-label">Titel *</label>
@@ -69,7 +69,7 @@
                      remove(index) { this.rows.splice(index, 1) },
                  }">
             <div class="mb-5 flex items-center justify-between">
-                <h2 class="font-display text-xl font-semibold">Zutaten *</h2>
+                <h2 class="font-display text-xl font-bold">Zutaten *</h2>
                 <button type="button" @click="add()" class="btn btn-ghost py-1.5!">＋ Zutat</button>
             </div>
 
@@ -107,7 +107,7 @@
                      remove(index) { this.rows.splice(index, 1) },
                  }">
             <div class="mb-5 flex items-center justify-between">
-                <h2 class="font-display text-xl font-semibold">Zubereitung *</h2>
+                <h2 class="font-display text-xl font-bold">Zubereitung *</h2>
                 <button type="button" @click="add()" class="btn btn-ghost py-1.5!">＋ Schritt</button>
             </div>
 
@@ -117,7 +117,7 @@
                 <template x-for="(row, index) in rows" :key="row.key">
                     {{-- Gleichzeitige Schritte rücken an den vorigen heran und bekommen eine Linie links --}}
                     <li class="flex items-start gap-3" :class="index > 0 && row.parallel && '-mt-1 ml-3 border-l-2 border-accent/40 pl-3'">
-                        <span class="mt-2 grid size-7 shrink-0 place-items-center rounded-full bg-paper-deep font-display text-sm font-semibold text-accent" x-text="index + 1"></span>
+                        <span class="mt-2 grid size-7 shrink-0 place-items-center rounded-full bg-paper-deep font-display text-sm font-bold text-accent" x-text="index + 1"></span>
                         <div class="min-w-0 flex-1">
                             <textarea :name="`steps[${index}][body]`" x-model="row.body" rows="2" class="field" :aria-label="`Schritt ${index + 1}`"></textarea>
                             <label x-show="index > 0" class="mt-1.5 flex w-fit cursor-pointer items-center gap-2 text-sm text-ink-soft">
@@ -138,7 +138,7 @@
 
         {{-- Tipps & Notizen --}}
         <section class="card-section space-y-5">
-            <h2 class="font-display text-xl font-semibold">Tipps & Notizen</h2>
+            <h2 class="font-display text-xl font-bold">Tipps & Notizen</h2>
 
             <div>
                 <label for="tips" class="field-label">Tipps & Varianten</label>
@@ -163,7 +163,7 @@
     {{-- Seitenleiste --}}
     <aside class="flex flex-col gap-8">
         <section class="card-section space-y-5">
-            <h2 class="font-display text-xl font-semibold">Eckdaten</h2>
+            <h2 class="font-display text-xl font-bold">Eckdaten</h2>
 
             <div class="grid grid-cols-2 gap-4">
                 <div>
@@ -213,7 +213,7 @@
         @endphp
         <section class="card-section space-y-5"
                  x-data="recipeAppearance({ emoji: @js(old('emoji', $recipe->emoji) ?: '🍽️'), color: @js(old('color', $recipe->color) ?: '#C8553D'), imageUrl: @js($imageUrl) })">
-            <h2 class="font-display text-xl font-semibold">Aussehen</h2>
+            <h2 class="font-display text-xl font-bold">Aussehen</h2>
 
             <div class="recipe-tint relative grid aspect-[4/3] place-items-center overflow-hidden rounded-2xl text-7xl" :style="`--recipe: ${color}`">
                 <img x-show="preview" :src="preview" alt="" class="absolute inset-0 size-full object-cover"

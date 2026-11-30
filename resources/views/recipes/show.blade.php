@@ -5,7 +5,7 @@
         </a>
 
         {{-- Kopfbereich --}}
-        <header class="recipe-tint mb-6 grid overflow-hidden rounded-[1.75rem] sm:mb-10 md:grid-cols-[1.1fr_1fr]">
+        <header class="recipe-stripe mb-6 grid overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface sm:mb-10 md:grid-cols-[1.1fr_1fr]">
             {{-- recipeShare: Teilen-Knopf und Teilen-Bereich (einheitlicher Rezepttext, siehe RecipeShareText) --}}
             <div class="flex min-w-0 flex-col justify-center gap-4 p-5 sm:gap-5 sm:p-12"
                  x-data="recipeShare({ title: @js($recipe->title), text: @js($shareText) })">
@@ -125,7 +125,7 @@
                 </p>
             </div>
 
-            <div class="relative order-first aspect-[4/3] md:order-none md:aspect-auto md:min-h-64">
+            <div class="recipe-tint relative order-first aspect-[4/3] md:order-none md:aspect-auto md:min-h-64">
                 @if ($recipe->image_url)
                     <img src="{{ $recipe->image_url }}" alt="{{ $recipe->title }}" class="absolute inset-0 size-full object-cover">
                 @else
@@ -151,7 +151,7 @@
                 @foreach ($facts as $label => $value)
                     <div class="p-4 sm:p-5">
                         <dt class="text-xs font-semibold text-ink-soft">{{ $label }}</dt>
-                        <dd class="mt-1 font-display text-xl font-semibold">{{ $value }}</dd>
+                        <dd class="mt-1 font-display text-xl font-bold">{{ $value }}</dd>
                     </div>
                 @endforeach
             </dl>
@@ -160,7 +160,7 @@
         <div class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
             {{-- Zutaten --}}
             <section class="card-section self-start lg:sticky lg:top-24" x-data="{ checked: [] }">
-                <h2 class="mb-1 font-display text-2xl font-semibold">Zutaten</h2>
+                <h2 class="mb-1 font-display text-2xl font-bold">Zutaten</h2>
                 @if ($recipe->servings)
                     <p class="mb-5 text-sm text-ink-soft">für {{ $recipe->servings }} {{ $recipe->servings === 1 ? 'Portion' : 'Portionen' }}</p>
                 @endif
@@ -190,7 +190,7 @@
             <div class="flex flex-col gap-8">
                 {{-- Zubereitung --}}
                 <section class="card-section" x-data="{ done: [] }">
-                    <h2 class="mb-6 font-display text-2xl font-semibold">Zubereitung</h2>
+                    <h2 class="mb-6 font-display text-2xl font-bold">Zubereitung</h2>
                     <ol class="space-y-5">
                         @foreach (\App\Support\CookingSteps::groups($recipe->steps) as $group)
                             <li @class(['space-y-4', 'rounded-2xl border border-accent/30 bg-accent/5 p-4' => count($group) > 1])>
@@ -202,7 +202,7 @@
                                         <button type="button"
                                                 @click="done.includes({{ $index + 1 }}) ? done.splice(done.indexOf({{ $index + 1 }}), 1) : done.push({{ $index + 1 }})"
                                                 :class="done.includes({{ $index + 1 }}) ? 'bg-herb text-on-accent border-herb' : 'border-line text-accent'"
-                                                class="grid size-9 shrink-0 place-items-center rounded-full border-2 font-display font-semibold transition"
+                                                class="grid size-9 shrink-0 place-items-center rounded-full border-2 font-display font-bold transition"
                                                 aria-label="Schritt {{ $index + 1 }} als erledigt markieren">
                                             <span x-text="done.includes({{ $index + 1 }}) ? '✓' : '{{ $index + 1 }}'">{{ $index + 1 }}</span>
                                         </button>
@@ -218,7 +218,7 @@
 
                 @if ($recipe->tips)
                     <section class="rounded-[var(--radius-card)] border border-herb/25 bg-herb/5 p-5 sm:p-8">
-                        <h2 class="mb-4 font-display text-xl font-semibold text-herb">Tipps & Varianten</h2>
+                        <h2 class="mb-4 font-display text-xl font-bold text-herb">Tipps & Varianten</h2>
                         <ul class="space-y-2">
                             @foreach ($recipe->tips as $tip)
                                 <li class="flex gap-3"><span class="text-herb" aria-hidden="true">✦</span> {{ $tip }}</li>
@@ -230,7 +230,7 @@
                 @if ($recipe->notes || $recipe->source)
                     <section class="card-section text-sm text-ink-soft">
                         @if ($recipe->notes)
-                            <h2 class="mb-2 font-display text-lg font-semibold text-ink">Notizen</h2>
+                            <h2 class="mb-2 font-display text-lg font-bold text-ink">Notizen</h2>
                             <p class="whitespace-pre-line">{{ $recipe->notes }}</p>
                         @endif
                         @if ($recipe->source)

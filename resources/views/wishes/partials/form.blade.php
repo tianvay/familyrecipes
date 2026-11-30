@@ -5,7 +5,7 @@
 <form method="POST" action="{{ route('wishes.store') }}" class="card-section space-y-5"
       x-data="{ mode: @js(old('title') ? 'text' : 'recipe') }">
     @csrf
-    <h2 class="font-display text-2xl font-semibold">Etwas wünschen</h2>
+    <h2 class="font-display text-2xl font-bold">Etwas wünschen</h2>
 
     <div class="flex gap-1 rounded-full bg-paper-deep p-1 text-sm font-medium" role="tablist">
         <button type="button" role="tab" @click="mode = 'recipe'" :aria-selected="mode === 'recipe'"

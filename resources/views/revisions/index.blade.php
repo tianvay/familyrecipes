@@ -1,6 +1,5 @@
 <x-layouts.app title="Änderungsprotokoll">
     <div class="mx-auto max-w-3xl">
-        <p class="mb-2 text-sm font-semibold text-accent">Familie</p>
         <h1 class="font-display text-[2.25rem] leading-[1.1] font-bold">Änderungsprotokoll</h1>
         <p class="mt-3 mb-8 text-ink-soft">Wer hat wann welches Rezept angelegt, geändert oder gelöscht.</p>
 

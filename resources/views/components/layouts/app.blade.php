@@ -27,17 +27,17 @@
         $menuLink = 'flex min-h-11 items-center px-4 hover:bg-paper-deep/70';
     @endphp
 
-    <header class="sticky top-0 z-20 border-b border-line bg-paper/85 backdrop-blur-md">
+    <header class="sticky top-0 z-20 border-b border-line bg-paper">
         <div class="mx-auto flex max-w-6xl items-center gap-4 px-4 py-2.5 sm:gap-6 sm:px-6 lg:py-3.5">
             <a href="{{ route('home') }}" class="flex items-center gap-2.5" aria-label="Startseite">
-                <span class="grid size-9 place-items-center rounded-xl bg-accent text-lg" aria-hidden="true">🍳</span>
-                <span class="font-display text-xl font-bold">Rezeptbuch</span>
+                <span class="text-2xl leading-none" aria-hidden="true">🍳</span>
+                <span class="font-display text-[1.375rem] font-extrabold">Rezeptbuch</span>
             </a>
 
-            <nav class="hidden items-center gap-0.5 text-sm font-semibold whitespace-nowrap text-ink-soft lg:flex">
+            <nav class="hidden items-center gap-4 self-stretch text-sm font-medium whitespace-nowrap text-ink-soft lg:flex">
                 @foreach ($sections as [$label, $short, $url, $active])
                     <a href="{{ $url }}" @if ($active) aria-current="page" @endif
-                       @class(['rounded-full px-3 py-1.5 transition-colors hover:text-ink', 'bg-surface text-ink shadow-[inset_0_0_0_1px_var(--color-line)]' => $active])>
+                       @class(['-my-3.5 flex items-center self-stretch border-b-[3px] py-3.5 transition-colors hover:text-ink', 'border-accent font-bold text-ink' => $active, 'border-transparent' => ! $active])>
                         {{ $label }}
                     </a>
                 @endforeach
@@ -53,7 +53,7 @@
                 {{-- Benutzermenü --}}
                 <div class="relative" x-data="{ open: false }" @click.outside="open = false" @keydown.escape.window="open = false">
                     <button type="button" @click="open = ! open" :aria-expanded="open"
-                            class="grid size-10 place-items-center rounded-full border border-line bg-surface font-display text-sm font-bold text-ink hover:border-ink-soft/60"
+                            class="grid size-10 place-items-center rounded-lg bg-surface text-sm font-bold text-ink shadow-[inset_0_0_0_1.5px_var(--color-line)] hover:bg-paper-deep"
                             aria-label="Menü für {{ auth()->user()->name }}">
                         {{ auth()->user()->initials() }}
                     </button>
@@ -104,16 +104,14 @@
     </footer>
 
     {{-- Tab-Leiste für Handy und Tablet: die wichtigsten Bereiche immer mit dem Daumen erreichbar --}}
-    <nav class="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface/92 backdrop-blur-md pb-safe lg:hidden" aria-label="Hauptnavigation">
-        <div class="mx-auto flex max-w-lg gap-1 px-2 py-1.5">
+    <nav class="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface pb-safe lg:hidden" aria-label="Hauptnavigation">
+        <div class="mx-auto -mt-px flex max-w-lg px-1">
             @foreach ($sections as [$label, $short, $url, $active, $visible, $icon])
                 @if ($icon)
                     <a href="{{ $url }}" class="tabbar-link" @if ($active) aria-current="page" @endif>
-                        <span class="tabbar-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" class="size-[1.375rem]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="{{ $icon }}" />
-                            </svg>
-                        </span>
+                        <svg viewBox="0 0 24 24" class="size-[1.375rem]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="{{ $icon }}" />
+                        </svg>
                         {{ $short }}
                     </a>
                 @endif

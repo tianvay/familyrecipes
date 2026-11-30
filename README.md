@@ -167,7 +167,14 @@ den Wert `papier` (früheres Design), damit bestehende Einstellungen gültig ble
 auf hellem Grund zu blass für Schrift ist, nimmt Latte Rot als Akzent; Grün und Rot sind dort
 leicht abgedunkelt, damit sie gut lesbar bleiben (Kontrast mindestens 4,5:1 auf Karten).
 
-Schriften: *Bricolage Grotesque* für Überschriften, *Figtree* für Text (über fonts.bunny.net).
+Gestaltungsidee „Kochbuch mit Register“: Jeder Wochentag hat eine feste Catppuccin-Farbe (Montag
+rot, Dienstag orange, Mittwoch gelb, Donnerstag grün, Freitag türkis, Samstag blau, Sonntag lila),
+zu sehen als Registerblatt im Essensplan, auf der Startseite und in der Einkaufsliste (CSS-Klassen
+`day-1` … `day-7` mit `day-tab`, Farben `--day-1` … `--day-7` in `app.css`). Formen sind kantig
+(kleine Radien über `--radius-*`), Listen haben Trennlinien statt einzelner Karten, die Rezeptfarbe
+erscheint als Streifen (`recipe-stripe`). Die Rezeptliste zeigt auf dem Handy kompakte Zeilen.
+
+Schriften: *Vollkorn* für Überschriften, *Fira Sans* für Text (über fonts.bunny.net).
 Auf Handy und Tablet (unter 1024 px) liegt die Hauptnavigation als Tab-Leiste unten (Heute,
 Rezepte, Plan, Wünsche, Einkauf); Favoriten und Familie stehen dort im Benutzermenü. Knöpfe sind
 mindestens 44 px hoch, Eingabefelder nutzen auf dem Handy 16 px Schrift (sonst zoomt Safari).

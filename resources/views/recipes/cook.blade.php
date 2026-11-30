@@ -9,7 +9,7 @@
         {{-- Kopfzeile --}}
         <header class="recipe-tint flex items-center gap-3 px-4 py-3 sm:px-6">
             <a href="{{ route('recipes.show', $recipe) }}" class="grid size-11 shrink-0 place-items-center rounded-full bg-surface/70 text-xl hover:bg-surface" aria-label="Kochmodus beenden">✕</a>
-            <p class="min-w-0 flex-1 truncate font-display text-lg font-semibold sm:text-xl">
+            <p class="min-w-0 flex-1 truncate font-display text-lg font-bold sm:text-xl">
                 <span aria-hidden="true">{{ $recipe->emoji }}</span> {{ $recipe->title }}
             </p>
 
@@ -75,7 +75,7 @@
                                                     ⏱ Timer starten (<span x-text="step.timer.label"></span>)
                                                 </button>
                                                 <div x-show="timerFor(step.number) && ! timerFor(step.number).done" class="flex flex-wrap items-center gap-4">
-                                                    <span class="font-display font-semibold tabular-nums" :class="page.length > 1 ? 'text-4xl' : 'text-5xl'" x-text="display(timerFor(step.number))"></span>
+                                                    <span class="font-display font-bold tabular-nums" :class="page.length > 1 ? 'text-4xl' : 'text-5xl'" x-text="display(timerFor(step.number))"></span>
                                                     <button type="button" @click="stopTimer(step.number)" class="btn btn-ghost">Timer abbrechen</button>
                                                 </div>
                                             </div>
@@ -90,7 +90,7 @@
                 <template x-if="finished">
                     <div class="mx-auto max-w-xl text-center">
                         <p class="text-7xl" aria-hidden="true">🍽️</p>
-                        <p class="mt-4 font-display text-4xl font-semibold sm:text-5xl">Guten Appetit!</p>
+                        <p class="mt-4 font-display text-4xl font-bold sm:text-5xl">Guten Appetit!</p>
                         <div class="mt-8 flex flex-wrap justify-center gap-3">
                             <button type="button" @click="goTo(0)" class="btn btn-ghost">Von vorne</button>
                             <a href="{{ route('recipes.show', $recipe) }}" class="btn btn-primary">Zurück zum Rezept</a>
@@ -125,7 +125,7 @@
         <div x-cloak x-show="showIngredients" x-transition.opacity class="fixed inset-0 z-30 flex justify-end bg-black/50" @click.self="showIngredients = false">
             <aside class="flex h-full w-full max-w-md flex-col overflow-y-auto bg-paper p-6 shadow-2xl" role="dialog" aria-label="Zutaten">
                 <div class="mb-4 flex items-center justify-between">
-                    <h2 class="font-display text-2xl font-semibold">Zutaten</h2>
+                    <h2 class="font-display text-2xl font-bold">Zutaten</h2>
                     <button type="button" @click="showIngredients = false" class="grid size-11 place-items-center rounded-full hover:bg-paper-deep" aria-label="Schließen">✕</button>
                 </div>
                 @if ($recipe->servings)

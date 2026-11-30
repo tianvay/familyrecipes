@@ -1,7 +1,6 @@
 <x-layouts.app title="Benutzer verwalten">
     <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-            <p class="mb-2 text-sm font-semibold text-accent">Familie</p>
             <h1 class="font-display text-[2.25rem] leading-[1.1] font-bold">Benutzer verwalten</h1>
         </div>
         <a href="{{ route('users.create') }}" class="btn btn-primary">＋ Mitglied anlegen</a>
@@ -10,7 +9,7 @@
     <ul class="divide-y divide-line overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface">
         @foreach ($users as $user)
             <li class="flex flex-wrap items-center gap-4 p-5 sm:px-6">
-                <span class="grid size-11 shrink-0 place-items-center rounded-full bg-paper-deep font-display font-semibold">
+                <span class="grid size-11 shrink-0 place-items-center rounded-full bg-paper-deep font-display font-bold">
                     {{ $user->initials() }}
                 </span>
 

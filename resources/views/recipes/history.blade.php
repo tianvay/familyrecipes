@@ -4,7 +4,7 @@
             ← Zurück zum Rezept
         </a>
 
-        <p class="mb-2 text-sm font-semibold text-accent">Verlauf</p>
+        <p class="mb-1 text-sm font-bold text-ink-soft">Verlauf</p>
         <h1 class="mb-8 font-display text-[2.25rem] leading-[1.1] font-bold">{{ $recipe->title }}</h1>
 
         @if ($revisions->isEmpty())

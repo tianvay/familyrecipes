@@ -1,6 +1,5 @@
 <x-layouts.app title="Wunschliste">
     <div class="mb-8 max-w-2xl">
-        <p class="mb-2 text-sm font-semibold text-accent">Familie</p>
         <h1 class="font-display text-[2.25rem] leading-[1.1] font-bold sm:text-5xl">Wunschliste</h1>
         <p class="mt-2 text-ink-soft">Was möchtet ihr essen? Wünsche bleiben stehen, bis sie im Essensplan landen.</p>
     </div>
@@ -14,7 +13,7 @@
 
         <div class="space-y-10">
             <section aria-labelledby="offen">
-                <h2 id="offen" class="mb-4 font-display text-2xl font-semibold">
+                <h2 id="offen" class="mb-4 font-display text-2xl font-bold">
                     Offene Wünsche <span class="text-ink-soft">({{ $openGroups->sum(fn ($g) => $g['suggestions']->count()) }})</span>
                 </h2>
                 @include('wishes.partials.groups', ['groups' => $openGroups, 'empty' => 'Gerade ist die Wunschliste leer.'])
@@ -22,7 +21,7 @@
 
             @if ($plannedGroups->isNotEmpty())
                 <section aria-labelledby="eingeplant">
-                    <h2 id="eingeplant" class="mb-1 font-display text-2xl font-semibold">Eingeplant 🎉</h2>
+                    <h2 id="eingeplant" class="mb-1 font-display text-2xl font-bold">Eingeplant 🎉</h2>
                     <p class="mb-4 text-sm text-ink-soft">Diese Wünsche stehen ab heute im Essensplan.</p>
                     @include('wishes.partials.groups', ['groups' => $plannedGroups, 'empty' => ''])
                 </section>

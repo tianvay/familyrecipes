@@ -3,7 +3,7 @@
         @csrf
 
         <div>
-            <h1 class="font-display text-2xl font-semibold">Willkommen zurück</h1>
+            <h1 class="font-display text-2xl font-bold">Willkommen zurück</h1>
             <p class="mt-1 text-sm text-ink-soft">Melde dich an, um deine Lieblingsrezepte zu sehen.</p>
         </div>
 

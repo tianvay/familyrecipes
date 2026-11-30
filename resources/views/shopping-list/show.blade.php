@@ -6,7 +6,7 @@
     <div x-data="shoppingList(@js($list->export()))">
         <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
-                <p class="mb-2 text-sm font-semibold text-accent">{{ $list->weekLabel() }}</p>
+                <p class="mb-1 text-sm font-bold text-ink-soft">{{ $list->weekLabel() }}</p>
                 <h1 class="font-display text-[2.25rem] leading-[1.1] font-bold sm:text-5xl">Einkaufsliste</h1>
                 <p class="mt-2 text-ink-soft">
                     @if ($list->from->isSameDay($list->to))
@@ -94,7 +94,7 @@
         @if ($list->meals->isEmpty())
             <div class="card-section flex flex-col items-center gap-4 py-14 text-center">
                 <span class="text-5xl" aria-hidden="true">🛒</span>
-                <h2 class="font-display text-2xl font-semibold">Nichts einzukaufen</h2>
+                <h2 class="font-display text-2xl font-bold">Nichts einzukaufen</h2>
                 <p class="max-w-sm text-ink-soft">Für die gewählten Tage ist noch kein Gericht geplant.</p>
                 @can('plan-meals', $week)
                     <a href="{{ route('meal-plan.edit', $week) }}" class="btn btn-primary">Plan festlegen</a>
@@ -110,7 +110,7 @@
                         </p>
                     @else
                         <div class="mb-4 flex items-baseline justify-between gap-4">
-                            <h2 class="font-display text-2xl font-semibold">Zutaten</h2>
+                            <h2 class="font-display text-2xl font-bold">Zutaten</h2>
                             <p class="text-sm text-ink-soft" aria-live="polite">
                                 <span x-text="done.length">0</span> von {{ $list->itemsToBuy()->count() }} abgehakt
                             </p>
@@ -124,17 +124,17 @@
 
                             <ul class="divide-y divide-line overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface">
                                 @foreach ($section['items'] as $id => $item)
-                                    <li class="flex items-start transition hover:bg-paper" :class="done.includes('{{ $id }}') && 'opacity-40'">
-                                        <label class="flex min-w-0 flex-1 cursor-pointer items-start gap-4 py-3.5 pl-5">
+                                    <li class="flex items-start transition-opacity" :class="done.includes('{{ $id }}') && 'opacity-40'">
+                                        <label class="flex min-w-0 flex-1 cursor-pointer items-start gap-3 py-3.5 pl-4 sm:gap-4 sm:pl-5">
                                             <input type="checkbox" value="{{ $id }}" x-model="done" aria-label="{{ $item->exportLine() }}" class="mt-1 size-5 shrink-0 rounded accent-accent">
-                                            <span class="w-24 shrink-0 pt-0.5 font-semibold tabular-nums"
+                                            <span class="w-16 shrink-0 pt-0.5 font-bold tabular-nums sm:w-24"
                                                   :class="done.includes('{{ $id }}') && 'line-through'">{{ $item->amountLabel() }}</span>
                                             <span class="min-w-0 flex-1">
                                                 <span class="block font-medium" :class="done.includes('{{ $id }}') && 'line-through'">{{ $item->name }}</span>
                                                 <span class="block text-xs text-ink-soft">für {{ $item->sourceLabel() }}</span>
                                             </span>
                                         </label>
-                                        <form method="POST" action="{{ route('pantry-items.store') }}" class="shrink-0 py-3 pr-4 pl-2">
+                                        <form method="POST" action="{{ route('pantry-items.store') }}" class="shrink-0 py-3 pr-2 pl-1 sm:pr-4 sm:pl-2">
                                             @csrf
                                             <input type="hidden" name="name" value="{{ $item->name }}">
                                             <button type="submit" class="rounded-full px-2.5 py-1 text-xs font-medium text-ink-soft hover:bg-paper-deep hover:text-ink"
@@ -183,14 +183,14 @@
 
                 {{-- Berücksichtigte Gerichte --}}
                 <aside class="order-1 lg:order-2 lg:sticky lg:top-24 lg:self-start">
-                    <h2 class="mb-4 font-display text-2xl font-semibold">Berücksichtigte Gerichte</h2>
-                    <ol class="space-y-2">
+                    <h2 class="mb-4 font-display text-2xl font-bold">Berücksichtigte Gerichte</h2>
+                    <ol class="divide-y divide-line overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface">
                         @foreach ($list->meals as $meal)
-                            <li class="flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3"
+                            <li class="day-{{ $meal->date->dayOfWeekIso }} flex items-center gap-3 pr-4"
                                 @if ($meal->recipe) style="--recipe: {{ $meal->recipe->accent_color }}" @endif>
-                                <span class="w-9 shrink-0 text-sm leading-tight font-semibold text-ink-soft">
+                                <span class="day-tab min-h-14!">
                                     {{ mb_substr(App\Support\Week::dayName($meal->date->dayOfWeekIso), 0, 2) }}
-                                    <span class="block text-[0.65rem] font-normal">{{ $meal->date->format('d.m.') }}</span>
+                                    <small>{{ $meal->date->format('d.m.') }}</small>
                                 </span>
                                 <span @class([
                                     'grid size-9 shrink-0 place-items-center rounded-xl text-lg',

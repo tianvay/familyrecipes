@@ -1,7 +1,7 @@
 <x-layouts.app :title="'Essensplan ' . $week->label()">
     <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-            <p class="mb-2 text-sm font-semibold text-accent">{{ $week->relativeName() ?? 'Essensplan' }}</p>
+            <p class="mb-1 text-sm font-bold text-ink-soft">{{ $week->relativeName() ?? 'Essensplan' }}</p>
             <h1 class="font-display text-[2.25rem] leading-[1.1] font-bold sm:text-5xl">Essensplan</h1>
             <p class="mt-2 text-ink-soft">{{ $week->label() }}</p>
         </div>
@@ -22,45 +22,47 @@
 
     <div class="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         {{-- Die sieben Tage --}}
-        <ol class="space-y-3">
+        <ol class="divide-y divide-line self-start overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface">
             @foreach ($week->days() as $day => $date)
                 @php($entry = $entries->get($day))
                 @php($isToday = $date->isToday())
-                <li @class([
-                        'flex items-center gap-3 rounded-[var(--radius-card)] border bg-surface p-3.5 sm:gap-4 sm:p-5',
-                        'border-accent ring-2 ring-accent/15' => $isToday,
-                        'border-line' => ! $isToday,
-                    ])
+                <li class="day-{{ $day }} flex items-center"
                     @if ($entry?->recipe) style="--recipe: {{ $entry->recipe->accent_color }}" @endif>
-                    <div class="w-[5.5rem] shrink-0 sm:w-28">
-                        <p class="font-display text-lg font-semibold">{{ App\Support\Week::dayName($day) }}</p>
-                        <p class="text-xs text-ink-soft">
-                            {{ $date->format('d.m.') }}
-                            @if ($isToday)
-                                <span class="ml-1 rounded-full bg-accent px-1.5 py-0.5 font-semibold text-on-accent">Heute</span>
-                            @endif
-                        </p>
+                    <div @class(['day-tab', 'day-tab-today' => $isToday])>
+                        <span aria-hidden="true">{{ mb_substr(App\Support\Week::dayName($day), 0, 2) }}</span>
+                        <span class="sr-only">{{ App\Support\Week::dayName($day) }}</span>
+                        <small>{{ $date->format('d.m.') }}</small>
                     </div>
 
-                    @if ($entry)
-                        <span @class([
-                            'grid size-12 shrink-0 place-items-center rounded-2xl text-2xl',
-                            'recipe-tint' => $entry->recipe,
-                            'bg-paper-deep' => ! $entry->recipe,
-                        ]) aria-hidden="true">{{ $entry->recipe?->emoji ?: ($entry->recipe ? '🍽️' : '✏️') }}</span>
-                        <div class="min-w-0">
-                            @if ($entry->recipe)
-                                <a href="{{ route('recipes.show', $entry->recipe) }}" class="font-semibold leading-snug hover:text-accent-dark">{{ $entry->displayTitle() }}</a>
-                            @else
-                                <p class="font-semibold leading-snug">{{ $entry->displayTitle() }}</p>
-                            @endif
-                            @if ($entry->plannedBy)
-                                <p class="text-xs text-ink-soft">geplant von {{ $entry->plannedBy->name }}</p>
-                            @endif
-                        </div>
-                    @else
-                        <p class="text-sm text-ink-soft">Noch nichts geplant</p>
-                    @endif
+                    <div class="flex min-w-0 flex-1 items-center gap-3 px-3.5 py-3 sm:px-5">
+                        @if ($entry)
+                            <span @class([
+                                'grid size-11 shrink-0 place-items-center rounded-xl text-2xl',
+                                'recipe-tint' => $entry->recipe,
+                                'bg-paper-deep' => ! $entry->recipe,
+                            ]) aria-hidden="true">{{ $entry->recipe?->emoji ?: ($entry->recipe ? '🍽️' : '✏️') }}</span>
+                            <div class="min-w-0">
+                                @if ($isToday)
+                                    <p class="text-xs font-bold text-accent-dark">Heute</p>
+                                @endif
+                                @if ($entry->recipe)
+                                    <a href="{{ route('recipes.show', $entry->recipe) }}" class="font-bold leading-snug decoration-accent decoration-2 underline-offset-4 hover:underline">{{ $entry->displayTitle() }}</a>
+                                @else
+                                    <p class="font-bold leading-snug">{{ $entry->displayTitle() }}</p>
+                                @endif
+                                @if ($entry->plannedBy)
+                                    <p class="text-xs text-ink-soft">geplant von {{ $entry->plannedBy->name }}</p>
+                                @endif
+                            </div>
+                        @else
+                            <p class="text-sm text-ink-soft">
+                                @if ($isToday)
+                                    <span class="font-bold text-accent-dark">Heute</span> –
+                                @endif
+                                Noch nichts geplant
+                            </p>
+                        @endif
+                    </div>
                 </li>
             @endforeach
         </ol>
@@ -69,7 +71,7 @@
         <section id="wuensche" class="scroll-mt-24 space-y-4">
             <div class="flex flex-wrap items-end justify-between gap-3">
                 <div>
-                    <h2 class="mb-1 font-display text-2xl font-semibold">Wünsche</h2>
+                    <h2 class="mb-1 font-display text-2xl font-bold">Wünsche</h2>
                     <p class="text-sm text-ink-soft">Offen oder in KW {{ $week->number() }} eingeplant.</p>
                 </div>
                 @if ($week->isOpen() && auth()->user()->can('make-wishes'))
