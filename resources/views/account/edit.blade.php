@@ -1,6 +1,6 @@
 <x-layouts.app title="Mein Konto">
     <div class="mx-auto max-w-xl">
-        <h1 class="mb-2 font-display text-4xl font-semibold tracking-tight">Mein Konto</h1>
+        <h1 class="mb-2 font-display text-[2.25rem] leading-[1.1] font-bold">Mein Konto</h1>
         <p class="mb-8 text-ink-soft">
             Angemeldet als <strong class="text-ink">{{ $user->name }}</strong> ({{ '@'.$user->username }}).
             Name und Benutzername ändert das Familienoberhaupt.
@@ -20,7 +20,7 @@
                 @foreach (App\Enums\Theme::cases() as $theme)
                     <label class="group cursor-pointer">
                         <input type="radio" name="theme" value="{{ $theme->value }}" class="peer sr-only"
-                               @checked(($user->theme ?? App\Enums\Theme::Paper) === $theme) onchange="this.form.requestSubmit()">
+                               @checked(($user->theme ?? App\Enums\Theme::Latte) === $theme) onchange="this.form.requestSubmit()">
                         <span class="flex h-full flex-col gap-3 rounded-2xl border-2 border-line p-3 transition group-hover:border-ink-soft peer-checked:border-accent peer-focus-visible:ring-2 peer-focus-visible:ring-accent/40">
                             <span class="flex h-16 overflow-hidden rounded-xl border border-line" aria-hidden="true">
                                 @foreach ($theme->previews() as [$bg, $card, $text, $accent, $herb])

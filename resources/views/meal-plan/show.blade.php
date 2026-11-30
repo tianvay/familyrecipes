@@ -1,8 +1,8 @@
 <x-layouts.app :title="'Essensplan ' . $week->label()">
     <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-            <p class="mb-2 text-sm font-semibold tracking-widest text-accent uppercase">{{ $week->relativeName() ?? 'Essensplan' }}</p>
-            <h1 class="font-display text-4xl font-semibold tracking-tight sm:text-5xl">Essensplan</h1>
+            <p class="mb-2 text-sm font-semibold text-accent">{{ $week->relativeName() ?? 'Essensplan' }}</p>
+            <h1 class="font-display text-[2.25rem] leading-[1.1] font-bold sm:text-5xl">Essensplan</h1>
             <p class="mt-2 text-ink-soft">{{ $week->label() }}</p>
         </div>
 
@@ -20,19 +20,19 @@
         </p>
     @endif
 
-    <div class="grid gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         {{-- Die sieben Tage --}}
         <ol class="space-y-3">
             @foreach ($week->days() as $day => $date)
                 @php($entry = $entries->get($day))
                 @php($isToday = $date->isToday())
                 <li @class([
-                        'flex items-center gap-4 rounded-3xl border bg-surface p-4 sm:p-5',
+                        'flex items-center gap-3 rounded-[var(--radius-card)] border bg-surface p-3.5 sm:gap-4 sm:p-5',
                         'border-accent ring-2 ring-accent/15' => $isToday,
                         'border-line' => ! $isToday,
                     ])
                     @if ($entry?->recipe) style="--recipe: {{ $entry->recipe->accent_color }}" @endif>
-                    <div class="w-28 shrink-0">
+                    <div class="w-[5.5rem] shrink-0 sm:w-28">
                         <p class="font-display text-lg font-semibold">{{ App\Support\Week::dayName($day) }}</p>
                         <p class="text-xs text-ink-soft">
                             {{ $date->format('d.m.') }}

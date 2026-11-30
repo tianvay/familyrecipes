@@ -155,14 +155,22 @@ Schritt bzw. beendet einen abgelaufenen Timer).
 
 Unter „Mein Konto“ wählt jedes Familienmitglied sein eigenes Farbdesign (wird sofort gespeichert):
 
-- **Papier (hell)** – Standard, warme Papier- und Terrakottatöne
-- **Catppuccin Mocha (dunkel)** – dunkle Pastellpalette ([catppuccin.com](https://catppuccin.com/palette))
-- **Automatisch** – hell, wenn das Gerät im hellen Modus ist, sonst Mocha
+- **Catppuccin Latte (hell)** – Standard, helle Pastellpalette mit tomatenrotem Akzent
+- **Catppuccin Mocha (dunkel)** – dunkle Pastellpalette mit Peach als Akzent ([catppuccin.com](https://catppuccin.com/palette))
+- **Automatisch** – Latte, wenn das Gerät im hellen Modus ist, sonst Mocha
 
 Das Design hängt am Account (`users.theme`) und zusätzlich als Cookie am Gerät, damit auch die
 Anmeldeseite passt. Technik: `<html data-theme="…">` überschreibt die Farb-Variablen aus `@theme`
 in `resources/css/app.css`; Views verwenden nur diese Farben (`bg-surface` statt `bg-white`,
-`text-on-accent` statt `text-white`). Code: `app/Enums/Theme.php`.
+`text-on-accent` statt `text-white`). Code: `app/Enums/Theme.php`. Latte speichert intern weiter
+den Wert `papier` (früheres Design), damit bestehende Einstellungen gültig bleiben. Weil Latte-Peach
+auf hellem Grund zu blass für Schrift ist, nimmt Latte Rot als Akzent; Grün und Rot sind dort
+leicht abgedunkelt, damit sie gut lesbar bleiben (Kontrast mindestens 4,5:1 auf Karten).
+
+Schriften: *Bricolage Grotesque* für Überschriften, *Figtree* für Text (über fonts.bunny.net).
+Auf Handy und Tablet (unter 1024 px) liegt die Hauptnavigation als Tab-Leiste unten (Heute,
+Rezepte, Plan, Wünsche, Einkauf); Favoriten und Familie stehen dort im Benutzermenü. Knöpfe sind
+mindestens 44 px hoch, Eingabefelder nutzen auf dem Handy 16 px Schrift (sonst zoomt Safari).
 
 ## Benutzer & Rollen
 

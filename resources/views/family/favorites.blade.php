@@ -1,7 +1,7 @@
 <x-layouts.app title="Lieblingsrezepte der Familie">
     <section class="mb-10 max-w-2xl">
-        <p class="mb-2 text-sm font-semibold tracking-widest text-accent uppercase">Familie</p>
-        <h1 class="font-display text-4xl leading-tight font-semibold tracking-tight sm:text-5xl">Wer mag was?</h1>
+        <p class="mb-2 text-sm font-semibold text-accent">Familie</p>
+        <h1 class="font-display text-[2.25rem] leading-[1.1] font-bold sm:text-5xl">Wer mag was?</h1>
         <p class="mt-3 text-ink-soft">Die Lieblingsrezepte aller Familienmitglieder auf einen Blick.</p>
     </section>
 
@@ -80,7 +80,7 @@
                 </div>
 
                 @if ($member->favoriteRecipes->isEmpty())
-                    <p class="rounded-3xl border border-dashed border-line px-6 py-8 text-center text-sm text-ink-soft">
+                    <p class="rounded-[var(--radius-card)] border border-dashed border-line px-6 py-8 text-center text-sm text-ink-soft">
                         Noch keine Favoriten markiert.
                     </p>
                 @else

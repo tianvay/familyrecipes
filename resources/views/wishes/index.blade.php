@@ -1,7 +1,7 @@
 <x-layouts.app title="Wunschliste">
     <div class="mb-8 max-w-2xl">
-        <p class="mb-2 text-sm font-semibold tracking-widest text-accent uppercase">Familie</p>
-        <h1 class="font-display text-4xl font-semibold tracking-tight sm:text-5xl">Wunschliste</h1>
+        <p class="mb-2 text-sm font-semibold text-accent">Familie</p>
+        <h1 class="font-display text-[2.25rem] leading-[1.1] font-bold sm:text-5xl">Wunschliste</h1>
         <p class="mt-2 text-ink-soft">Was möchtet ihr essen? Wünsche bleiben stehen, bis sie im Essensplan landen.</p>
     </div>
 

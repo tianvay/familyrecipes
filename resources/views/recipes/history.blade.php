@@ -4,15 +4,15 @@
             ← Zurück zum Rezept
         </a>
 
-        <p class="mb-2 text-sm font-semibold tracking-widest text-accent uppercase">Verlauf</p>
-        <h1 class="mb-8 font-display text-4xl font-semibold tracking-tight">{{ $recipe->title }}</h1>
+        <p class="mb-2 text-sm font-semibold text-accent">Verlauf</p>
+        <h1 class="mb-8 font-display text-[2.25rem] leading-[1.1] font-bold">{{ $recipe->title }}</h1>
 
         @if ($revisions->isEmpty())
-            <p class="rounded-3xl border border-dashed border-line px-6 py-10 text-center text-ink-soft">
+            <p class="rounded-[var(--radius-card)] border border-dashed border-line px-6 py-10 text-center text-ink-soft">
                 Für dieses Rezept wurden noch keine Änderungen protokolliert.
             </p>
         @else
-            <ol class="divide-y divide-line overflow-hidden rounded-3xl border border-line bg-surface">
+            <ol class="divide-y divide-line overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface">
                 @foreach ($revisions as $revision)
                     @include('revisions.partials.entry', ['revision' => $revision])
                 @endforeach

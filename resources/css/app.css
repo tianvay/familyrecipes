@@ -5,30 +5,41 @@
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
+/*
+ * Zwei Designs nach der Catppuccin-Palette (https://catppuccin.com/palette), gewählt über
+ * <html data-theme="…">, siehe App\Enums\Theme:
+ *   „papier“ = Catppuccin Latte (hell; der Wert heißt aus Kompatibilität noch wie das alte Design),
+ *   „mocha“  = Catppuccin Mocha (dunkel), „auto“ = Latte, im Dunkelmodus des Geräts Mocha.
+ *
+ * Akzent: Mocha nutzt Peach. Latte-Peach (#fe640b) ist auf hellem Grund als Schrift zu blass
+ * (Kontrast < 3:1), deshalb nimmt Latte das kräftige Rot (#d20f39) – Tomate statt Pfirsich.
+ * Text- und Grüntöne sind dort minimal Richtung „Text“ abgedunkelt, damit sie lesbar bleiben.
+ */
 @theme {
-    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
-    --font-display: 'Fraunces', ui-serif, Georgia, serif;
+    --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
+    --font-display: 'Bricolage Grotesque', 'Figtree', ui-sans-serif, system-ui, sans-serif;
 
-    --color-paper: #fbf7f1;
-    --color-paper-deep: #f3ece1;
-    --color-ink: #2b2420;
-    --color-ink-soft: #6b5f57;
-    --color-line: #e6dccd;
-    --color-accent: #c8553d;
-    --color-accent-dark: #a5402b;
-    --color-herb: #4f7a4a;
-    --color-surface: #ffffff; /* Karten, Felder, Menüs */
-    --color-on-accent: #ffffff; /* Schrift auf Akzentflächen */
+    /* Catppuccin Latte */
+    --color-paper: #e6e9ef; /* mantle – Seitenhintergrund */
+    --color-paper-deep: #dce0e8; /* crust – vertiefte Flächen, Hover */
+    --color-surface: #eff1f5; /* base – Karten, Felder, Menüs */
+    --color-ink: #4c4f69; /* text */
+    --color-ink-soft: #5c5f77; /* subtext1 */
+    --color-line: #ccd0da; /* surface0 */
+    --color-accent: #d20f39; /* red */
+    --color-accent-dark: color-mix(in oklab, #d20f39 82%, #4c4f69);
+    --color-herb: color-mix(in oklab, #40a02b 40%, #4c4f69); /* green, abgedunkelt */
+    --color-on-accent: #eff1f5; /* base */
+
+    --shadow-pop: 0 18px 40px -18px color-mix(in oklab, var(--color-ink) 45%, transparent);
+
+    --radius-card: 1.25rem;
 }
 
-/*
- * Catppuccin Mocha (https://catppuccin.com/palette) – gewählt über <html data-theme="…">,
- * siehe App\Enums\Theme. „auto“ nutzt Mocha nur, wenn das Gerät im Dunkelmodus ist.
- */
 @layer base {
     [data-theme='mocha'] {
         --color-paper: #181825; /* mantle */
-        --color-paper-deep: #313244; /* surface0 */
+        --color-paper-deep: #11111b; /* crust */
         --color-surface: #1e1e2e; /* base */
         --color-ink: #cdd6f4; /* text */
         --color-ink-soft: #a6adc8; /* subtext0 */
@@ -37,13 +48,14 @@
         --color-accent-dark: #eba0ac; /* maroon */
         --color-herb: #a6e3a1; /* green */
         --color-on-accent: #11111b; /* crust */
+        --shadow-pop: 0 18px 40px -16px rgb(0 0 0 / 0.6);
         color-scheme: dark;
     }
 
     @media (prefers-color-scheme: dark) {
         [data-theme='auto'] {
             --color-paper: #181825;
-            --color-paper-deep: #313244;
+            --color-paper-deep: #11111b;
             --color-surface: #1e1e2e;
             --color-ink: #cdd6f4;
             --color-ink-soft: #a6adc8;
@@ -52,6 +64,7 @@
             --color-accent-dark: #eba0ac;
             --color-herb: #a6e3a1;
             --color-on-accent: #11111b;
+            --shadow-pop: 0 18px 40px -16px rgb(0 0 0 / 0.6);
             color-scheme: dark;
         }
     }
@@ -60,25 +73,52 @@
 @layer base {
     html {
         -webkit-font-smoothing: antialiased;
+        -webkit-tap-highlight-color: transparent;
+        text-size-adjust: 100%;
     }
 
     body {
         @apply bg-paper text-ink font-sans;
+        font-feature-settings: 'ss01';
+    }
+
+    .font-display {
+        font-optical-sizing: auto;
+        letter-spacing: -0.015em;
+    }
+
+    ::selection {
+        background-color: color-mix(in oklab, var(--color-accent) 30%, transparent);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 2px;
     }
 
     [x-cloak] {
         display: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            transition-duration: 0.01ms !important;
+            animation-duration: 0.01ms !important;
+        }
     }
 }
 
 @layer components {
     /* Farbfläche, getönt mit der Rezeptfarbe (--recipe wird inline gesetzt) */
     .recipe-tint {
-        background-color: color-mix(in oklab, var(--recipe) 24%, var(--color-paper));
+        background-color: color-mix(in oklab, var(--recipe) 26%, var(--color-surface));
     }
 
+    /* Mindestens 44 px hoch: gut mit dem Daumen zu treffen */
     .btn {
-        @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;
+        @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors select-none active:scale-[0.98];
     }
 
     .btn-primary {
@@ -86,7 +126,7 @@
     }
 
     .btn-ghost {
-        @apply border border-line bg-surface/60 text-ink hover:border-ink-soft;
+        @apply border border-line bg-surface text-ink hover:border-ink-soft/60 hover:bg-paper-deep/60;
     }
 
     .btn-danger {
@@ -94,26 +134,48 @@
     }
 
     .field-label {
-        @apply mb-1.5 block text-sm font-medium text-ink;
+        @apply mb-1.5 block text-sm font-semibold text-ink;
     }
 
+    /* 16 px Schrift auf dem Handy, sonst zoomt Safari beim Antippen hinein */
     .field {
-        @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-soft/60 transition focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none;
+        @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-base text-ink placeholder:text-ink-soft/70 transition focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none sm:text-sm;
     }
 
     .field-error {
-        @apply mt-1 text-sm text-accent-dark;
+        @apply mt-1 text-sm font-medium text-accent-dark;
     }
 
     .chip {
-        @apply inline-flex items-center rounded-full border border-line bg-surface/70 px-3 py-1 text-xs font-medium text-ink-soft transition hover:border-ink-soft hover:text-ink;
+        @apply inline-flex min-h-9 shrink-0 items-center whitespace-nowrap rounded-full border border-line bg-surface px-3.5 py-1 text-sm font-medium text-ink-soft transition-colors hover:border-ink-soft/60 hover:text-ink;
     }
 
     .chip-active {
-        @apply border-ink bg-ink text-paper hover:text-paper;
+        @apply border-ink bg-ink text-surface hover:text-surface;
     }
 
     .card-section {
-        @apply rounded-3xl border border-line bg-surface p-6 sm:p-8;
+        @apply rounded-[var(--radius-card)] border border-line bg-surface p-5 sm:p-8;
     }
+
+    /* Untere Tab-Leiste auf Handy und Tablet */
+    .tabbar-link {
+        @apply flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl text-[0.6875rem] font-semibold text-ink-soft transition-colors;
+    }
+
+    .tabbar-link[aria-current='page'] {
+        @apply text-accent;
+    }
+
+    .tabbar-link[aria-current='page'] .tabbar-icon {
+        @apply bg-accent/12;
+    }
+
+    .tabbar-icon {
+        @apply grid h-7 w-12 place-items-center rounded-full transition-colors;
+    }
+}
+
+@utility pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
 }

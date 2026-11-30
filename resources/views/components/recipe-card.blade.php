@@ -1,12 +1,12 @@
 @props(['recipe', 'favorite' => false])
 
-<article class="group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-surface transition hover:-translate-y-0.5 hover:shadow-[0_12px_32px_-12px_rgb(43_36_32/0.25)]"
+<article class="group relative flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface transition-colors hover:border-ink-soft/50 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-accent"
          style="--recipe: {{ $recipe->accent_color }}">
     <div class="recipe-tint relative aspect-[4/3] overflow-hidden">
         @if ($recipe->image_url)
-            <img src="{{ $recipe->image_url }}" alt="" class="size-full object-cover transition duration-500 group-hover:scale-105" loading="lazy">
+            <img src="{{ $recipe->image_url }}" alt="" class="size-full object-cover" loading="lazy">
         @else
-            <span class="absolute inset-0 grid place-items-center text-7xl transition duration-500 group-hover:scale-110" aria-hidden="true">
+            <span class="absolute inset-0 grid place-items-center text-7xl" aria-hidden="true">
                 {{ $recipe->emoji ?: '🍽️' }}
             </span>
         @endif
@@ -16,9 +16,9 @@
         @endif
     </div>
 
-    <div class="flex flex-1 flex-col gap-3 p-5">
-        <h2 class="font-display text-lg leading-snug font-semibold">
-            <a href="{{ route('recipes.show', $recipe) }}" class="after:absolute after:inset-0">
+    <div class="flex flex-1 flex-col gap-2 p-4 sm:p-5">
+        <h2 class="font-display text-xl leading-tight font-bold">
+            <a href="{{ route('recipes.show', $recipe) }}" class="after:absolute after:inset-0 focus-visible:outline-none">
                 {{ $recipe->title }}
             </a>
         </h2>

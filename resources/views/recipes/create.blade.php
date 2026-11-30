@@ -3,7 +3,7 @@
         ← Alle Rezepte
     </a>
     <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <h1 class="font-display text-4xl font-semibold tracking-tight">Neues Rezept</h1>
+        <h1 class="font-display text-[2.25rem] leading-[1.1] font-bold">Neues Rezept</h1>
         @unless (old('source') && old('title'))
             <a href="{{ route('recipes.import') }}" class="btn btn-ghost">🔗 Aus Link importieren</a>
         @endunless

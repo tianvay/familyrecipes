@@ -29,12 +29,12 @@
     </a>
 
     <div class="mb-8">
-        <p class="mb-2 text-sm font-semibold tracking-widest text-accent uppercase">{{ $week->relativeName() ?? 'Essensplan' }}</p>
-        <h1 class="font-display text-4xl font-semibold tracking-tight">Essensplan festlegen</h1>
+        <p class="mb-2 text-sm font-semibold text-accent">{{ $week->relativeName() ?? 'Essensplan' }}</p>
+        <h1 class="font-display text-[2.25rem] leading-[1.1] font-bold">Essensplan festlegen</h1>
         <p class="mt-2 text-ink-soft">{{ $week->label() }} · pro Tag ein Gericht, jedes Gericht höchstens zweimal pro Woche.</p>
     </div>
 
-    <div class="grid gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <form method="POST" action="{{ route('meal-plan.update', $week) }}" class="space-y-3">
             @csrf
             @method('PUT')
@@ -48,7 +48,7 @@
             @foreach ($week->days() as $day => $date)
                 @php($choice = old("days.{$day}.choice", $currentChoice($day)))
                 @php($title = old("days.{$day}.title", $choice === 't' ? $entries->get($day)?->title : ''))
-                <div class="rounded-3xl border border-line bg-surface p-4 sm:p-5" x-data="{ choice: @js($choice) }">
+                <div class="rounded-[var(--radius-card)] border border-line bg-surface p-4 sm:p-5" x-data="{ choice: @js($choice) }">
                     <div class="flex flex-wrap items-center gap-x-4 gap-y-3">
                         <label for="day-{{ $day }}" class="w-28 shrink-0">
                             <span class="block font-display text-lg font-semibold">{{ App\Support\Week::dayName($day) }}</span>

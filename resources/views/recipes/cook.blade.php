@@ -41,7 +41,7 @@
             <main class="flex flex-1 flex-col justify-center px-6 py-8 sm:px-12 lg:px-24">
                 <template x-if="! finished">
                     <div class="mx-auto w-full" :class="page.length > 1 ? 'max-w-6xl' : 'max-w-4xl'">
-                        <p class="mb-4 text-sm font-semibold tracking-widest text-accent uppercase">
+                        <p class="mb-4 text-sm font-semibold text-accent">
                             <span x-text="page.length > 1 ? `Schritte ${page.map((step) => step.number).join(' + ')}` : `Schritt ${page[0].number}`"></span>
                             von {{ count($steps) }}
                             <span x-show="page.length > 1"> · ⇉ gleichzeitig</span>
@@ -50,8 +50,8 @@
                         {{-- Gleichzeitige Schritte: iPhone untereinander, iPad/Desktop nebeneinander --}}
                         <div :class="page.length > 1 && 'grid gap-4 md:grid-cols-2 md:gap-6'" aria-live="polite">
                             <template x-for="step in page" :key="step.number">
-                                <div :class="page.length > 1 && 'rounded-3xl border border-line bg-surface p-5 sm:p-6'">
-                                    <p x-show="page.length > 1" class="mb-2 text-xs font-semibold tracking-widest text-ink-soft uppercase" x-text="`Schritt ${step.number}`"></p>
+                                <div :class="page.length > 1 && 'rounded-[var(--radius-card)] border border-line bg-surface p-5 sm:p-6'">
+                                    <p x-show="page.length > 1" class="mb-2 text-xs font-semibold text-ink-soft" x-text="`Schritt ${step.number}`"></p>
                                     <p class="font-display leading-snug font-medium"
                                        :class="page.length > 1 ? 'text-2xl lg:text-3xl' : 'text-3xl sm:text-4xl lg:text-5xl lg:leading-tight'"
                                        x-text="step.text"></p>

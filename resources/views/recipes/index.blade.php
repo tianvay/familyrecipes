@@ -1,8 +1,8 @@
 <x-layouts.app :title="request()->boolean('favoriten') ? 'Meine Favoriten' : 'Alle Rezepte'">
-    <section class="mb-10 flex flex-wrap items-end justify-between gap-4">
+    <section class="mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-10">
         <div class="max-w-2xl">
-            <p class="mb-2 text-sm font-semibold tracking-widest text-accent uppercase">Hallo {{ auth()->user()->name }}</p>
-            <h1 class="font-display text-4xl leading-tight font-semibold tracking-tight sm:text-5xl">
+            <p class="mb-2 text-sm font-semibold text-accent">Hallo {{ auth()->user()->name }}</p>
+            <h1 class="font-display text-[2.25rem] leading-[1.1] font-bold sm:text-5xl">
                 {{ request()->boolean('favoriten') ? 'Meine Lieblingsrezepte' : 'Alle Lieblingsrezepte an einem Ort.' }}
             </h1>
         </div>
@@ -30,7 +30,7 @@
     </form>
 
     @if ($tags->isNotEmpty())
-        <nav class="mb-10 flex flex-wrap gap-2" aria-label="Nach Tag filtern">
+        <nav class="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:mb-10 sm:flex-wrap sm:overflow-visible sm:px-0" aria-label="Nach Tag filtern">
             <a href="{{ route('recipes.index', request()->only('q', 'favoriten')) }}"
                @class(['chip', 'chip-active' => ! request('tag')])>Alle</a>
             @foreach ($tags as $tag)
@@ -64,7 +64,7 @@
             </div>
         </div>
     @else
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             @foreach ($recipes as $recipe)
                 <x-recipe-card :recipe="$recipe" :favorite="$recipe->is_favorite" />
             @endforeach

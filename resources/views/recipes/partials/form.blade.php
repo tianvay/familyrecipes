@@ -20,7 +20,7 @@
     $tips = old('tips', $recipe->tips ?? []);
 @endphp
 
-<form method="POST" action="{{ $action }}" enctype="multipart/form-data" class="grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+<form method="POST" action="{{ $action }}" enctype="multipart/form-data" class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
     @csrf
     @method($method)
 
@@ -75,7 +75,7 @@
 
             @error('ingredients') <p class="field-error mb-3">{{ $message }}</p> @enderror
 
-            <div class="mb-2 hidden grid-cols-[5rem_5rem_1fr_auto_2rem] gap-2 px-1 text-xs font-semibold tracking-wider text-ink-soft uppercase sm:grid">
+            <div class="mb-2 hidden grid-cols-[5rem_5rem_1fr_auto_2rem] gap-2 px-1 text-xs font-semibold text-ink-soft sm:grid">
                 <span>Menge</span><span>Einheit</span><span>Zutat</span><span>Optional</span><span></span>
             </div>
 

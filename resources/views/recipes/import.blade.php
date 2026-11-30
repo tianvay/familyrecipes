@@ -3,7 +3,7 @@
         <a href="{{ route('recipes.index') }}" class="mb-6 inline-flex items-center gap-1 text-sm font-medium text-ink-soft hover:text-ink">
             ← Alle Rezepte
         </a>
-        <h1 class="mb-2 font-display text-4xl font-semibold tracking-tight">Rezept importieren</h1>
+        <h1 class="mb-2 font-display text-[2.25rem] leading-[1.1] font-bold">Rezept importieren</h1>
         <p class="mb-8 text-ink-soft">
             Link zu einem Rezept einfügen, z. B. von Chefkoch, Lecker oder einem Food-Blog –
             oder ein Rezept, das dir jemand aus dem Rezeptbuch geschickt hat.

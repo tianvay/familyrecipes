@@ -1,6 +1,6 @@
 {{-- Gemeinsamer <head>-Inhalt beider Layouts --}}
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{ $title ? "{$title} · " : '' }}{{ config('app.name') }}</title>
 
 {{-- „Zum Home-Bildschirm“ auf iPhone/iPad: eigenes Icon, Vollbild ohne Safari-Leisten --}}
@@ -17,14 +17,14 @@
         <meta name="theme-color" content="#181825">
         @break
     @case(App\Enums\Theme::Auto)
-        <meta name="theme-color" content="#fbf7f1" media="(prefers-color-scheme: light)">
+        <meta name="theme-color" content="#e6e9ef" media="(prefers-color-scheme: light)">
         <meta name="theme-color" content="#181825" media="(prefers-color-scheme: dark)">
         @break
     @default
-        <meta name="theme-color" content="#fbf7f1">
+        <meta name="theme-color" content="#e6e9ef">
 @endswitch
 
 <link rel="preconnect" href="https://fonts.bunny.net">
-<link href="https://fonts.bunny.net/css?family=fraunces:500,600,700|inter:400,500,600" rel="stylesheet">
+<link href="https://fonts.bunny.net/css?family=bricolage-grotesque:600,700|figtree:400,500,600,700" rel="stylesheet">
 
 @vite(['resources/css/app.css', 'resources/js/app.js'])

@@ -5,9 +5,9 @@
         </a>
 
         {{-- Kopfbereich --}}
-        <header class="recipe-tint mb-10 grid overflow-hidden rounded-[2rem] md:grid-cols-[1.1fr_1fr]">
+        <header class="recipe-tint mb-6 grid overflow-hidden rounded-[1.75rem] sm:mb-10 md:grid-cols-[1.1fr_1fr]">
             {{-- recipeShare: Teilen-Knopf und Teilen-Bereich (einheitlicher Rezepttext, siehe RecipeShareText) --}}
-            <div class="flex min-w-0 flex-col justify-center gap-5 p-8 sm:p-12"
+            <div class="flex min-w-0 flex-col justify-center gap-4 p-5 sm:gap-5 sm:p-12"
                  x-data="recipeShare({ title: @js($recipe->title), text: @js($shareText) })">
                 @if ($recipe->tags->isNotEmpty())
                     <div class="flex flex-wrap gap-2">
@@ -17,10 +17,10 @@
                     </div>
                 @endif
 
-                <h1 class="font-display text-4xl leading-tight font-semibold tracking-tight sm:text-5xl">{{ $recipe->title }}</h1>
+                <h1 class="font-display text-[2rem] leading-[1.1] font-bold sm:text-5xl">{{ $recipe->title }}</h1>
 
                 @if ($recipe->description || $recipe->summary)
-                    <p class="text-lg leading-relaxed text-ink/80">{{ $recipe->description ?: $recipe->summary }}</p>
+                    <p class="text-base leading-relaxed text-ink/80 sm:text-lg">{{ $recipe->description ?: $recipe->summary }}</p>
                 @endif
 
                 <div class="flex flex-wrap items-center gap-2 pt-2">
@@ -41,7 +41,7 @@
                         <div class="relative" x-data="{ open: false }" @click.outside="open = false">
                             <button type="button" class="btn btn-ghost" @click="open = ! open" :aria-expanded="open">⭐ Wünschen</button>
                             <div x-cloak x-show="open" x-transition.origin.top.left
-                                 class="absolute left-0 z-10 mt-2 w-60 overflow-hidden rounded-2xl border border-line bg-surface py-2 text-sm shadow-[0_12px_32px_-12px_rgb(43_36_32/0.25)]">
+                                 class="absolute left-0 z-10 mt-2 w-60 overflow-hidden rounded-2xl border border-line bg-surface py-2 text-sm shadow-pop">
                                 <p class="px-4 pb-1 text-xs text-ink-soft">Auf die Wunschliste setzen:</p>
                                 @foreach ([App\Support\Week::current(), App\Support\Week::current()->next()] as $wishWeek)
                                     <form method="POST" action="{{ route('wishes.store') }}">
@@ -125,7 +125,7 @@
                 </p>
             </div>
 
-            <div class="relative min-h-64">
+            <div class="relative order-first aspect-[4/3] md:order-none md:aspect-auto md:min-h-64">
                 @if ($recipe->image_url)
                     <img src="{{ $recipe->image_url }}" alt="{{ $recipe->title }}" class="absolute inset-0 size-full object-cover">
                 @else
@@ -147,17 +147,17 @@
         @endphp
 
         @if ($facts)
-            <dl class="mb-10 grid grid-cols-2 divide-line overflow-hidden rounded-3xl border border-line bg-surface sm:grid-cols-3 lg:grid-cols-6 lg:divide-x">
+            <dl class="mb-6 grid sm:mb-10 grid-cols-2 divide-line overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface sm:grid-cols-3 lg:grid-cols-6 lg:divide-x">
                 @foreach ($facts as $label => $value)
-                    <div class="p-5">
-                        <dt class="text-xs font-semibold tracking-wider text-ink-soft uppercase">{{ $label }}</dt>
+                    <div class="p-4 sm:p-5">
+                        <dt class="text-xs font-semibold text-ink-soft">{{ $label }}</dt>
                         <dd class="mt-1 font-display text-xl font-semibold">{{ $value }}</dd>
                     </div>
                 @endforeach
             </dl>
         @endif
 
-        <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
             {{-- Zutaten --}}
             <section class="card-section self-start lg:sticky lg:top-24" x-data="{ checked: [] }">
                 <h2 class="mb-1 font-display text-2xl font-semibold">Zutaten</h2>
@@ -195,7 +195,7 @@
                         @foreach (\App\Support\CookingSteps::groups($recipe->steps) as $group)
                             <li @class(['space-y-4', 'rounded-2xl border border-accent/30 bg-accent/5 p-4' => count($group) > 1])>
                                 @if (count($group) > 1)
-                                    <p class="text-xs font-semibold tracking-widest text-accent uppercase">⇉ Gleichzeitig</p>
+                                    <p class="text-xs font-semibold text-accent">⇉ Gleichzeitig</p>
                                 @endif
                                 @foreach ($group as $index => $step)
                                     <div class="flex gap-4">
@@ -217,7 +217,7 @@
                 </section>
 
                 @if ($recipe->tips)
-                    <section class="rounded-3xl border border-herb/25 bg-herb/5 p-6 sm:p-8">
+                    <section class="rounded-[var(--radius-card)] border border-herb/25 bg-herb/5 p-5 sm:p-8">
                         <h2 class="mb-4 font-display text-xl font-semibold text-herb">Tipps & Varianten</h2>
                         <ul class="space-y-2">
                             @foreach ($recipe->tips as $tip)
